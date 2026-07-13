@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Martina Portfolio
 
-## Getting Started
+Portfolio personal SPA para Martina, diseñadora gráfica. Construido con Next.js App Router.
 
-First, run the development server:
+## Stack tecnológico
+
+| Tecnología | Versión |
+|---|---|
+| Next.js | 16 (App Router) |
+| React | 19 |
+| TypeScript | 5 |
+| Tailwind CSS | 4 |
+| Framer Motion | 12 |
+| Lucide React | — |
+| clsx | — |
+
+## Cómo correr el proyecto
 
 ```bash
+# Instalar dependencias
+npm install
+
+# Desarrollo
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build producción
+npm run build
+
+# Lint
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estructura de carpetas
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+├── app/
+│   ├── globals.css        # Estilos globales + tokens Tailwind
+│   ├── layout.tsx         # Layout raíz (Header + Footer)
+│   └── page.tsx           # Página principal (composición de secciones)
+│
+├── assets/
+│   ├── images/            # Imágenes (vacío, para etapa 2)
+│   ├── icons/             # Iconos propios (vacío, para etapa 2)
+│   ├── logos/             # Logos (vacío, para etapa 2)
+│   └── fonts/             # Fuentes locales (vacío, para etapa 2)
+│
+├── components/
+│   ├── layout/
+│   │   ├── Header.tsx          # Nav fija con menú mobile
+│   │   ├── Footer.tsx          # Footer con redes sociales
+│   │   └── SectionWrapper.tsx  # Contenedor de secciones
+│   ├── sections/
+│   │   ├── HeroSection.tsx     # Hero con grilla de fondo
+│   │   ├── ProjectsSection.tsx # Grid con filtros por categoría
+│   │   ├── ServicesSection.tsx # Cards de servicios
+│   │   ├── AboutSection.tsx    # Info personal + skills + tools
+│   │   └── ContactSection.tsx  # Formulario placeholder + CTA
+│   └── ui/
+│       ├── AnimatedSection.tsx # Wrapper de animación Framer Motion
+│       ├── Badge.tsx           # Etiqueta reutilizable
+│       ├── Button.tsx          # Botón con variantes y loading
+│       └── ProjectCard.tsx     # Card de proyecto con imagen placeholder
+│
+├── data/
+│   ├── nav.ts            # Links de navegación y redes sociales
+│   ├── projects.ts       # Proyectos mock + categorías
+│   ├── services.ts       # Servicios mock
+│   └── skills.ts         # Skills y herramientas
+│
+├── lib/
+│   └── utils.ts          # Utilidad cn() para clases condicionales
+│
+└── types/
+    └── index.ts          # Tipos compartidos
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Secciones actuales
 
-## Learn More
+1. **Hero** — Headline grande, fondo tipo grilla, CTA principal
+2. **Proyectos** — Grid de 3 columnas con filtros por categoría (Todos, Web, Branding, Redes, Papelería)
+3. **Servicios** — 7 servicios en cards con íconos
+4. **Sobre mí** — Placeholder de imagen, bio, skills y tools
+5. **Contacto** — Formulario visual con nombre, email y mensaje
 
-To learn more about Next.js, take a look at the following resources:
+## Pendiente para etapa 2
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Cargar imágenes reales de proyectos
+- [ ] Reemplazar placeholder de foto personal
+- [ ] Agregar fuentes tipográficas personalizadas
+- [ ] Diseñar logo definitivo
+- [ ] Refinar diseño visual con referencias
+- [ ] Conectar formulario de contacto (backend)
+- [ ] Animaciones más complejas con Framer Motion
+- [ ] Mejorar menú hamburguesa con animaciones
+- [ ] Agregar secciones adicionales si corresponde
+- [ ] SEO completo (Open Graph, meta tags)
+- [ ] Accesibilidad profunda
