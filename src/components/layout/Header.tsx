@@ -28,9 +28,9 @@ export default function Header() {
   return (
     <header
       className={cn(
-        'fixed top-3 left-3 right-3 z-50 transition-all duration-300',
+        'fixed top-3 left-3 right-3 z-50 rounded-2xl transition-colors duration-300',
         isScrolled
-          ? 'bg-white/80 backdrop-blur-md shadow-sm'
+          ? 'bg-white/80 backdrop-blur-md'
           : 'bg-transparent',
       )}
     >
@@ -78,7 +78,7 @@ export default function Header() {
         {/* Botón Hamburguesa (mobile) */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden relative z-50 p-2 text-primary"
+          className="relative z-50 justify-self-end p-2 text-primary md:hidden"
           aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
           aria-expanded={isOpen}
         >
@@ -94,7 +94,7 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-white/95 backdrop-blur-md md:hidden"
+            className="fixed inset-0 z-40 flex min-h-dvh flex-col items-center justify-center gap-8 bg-white/95 backdrop-blur-md md:hidden"
           >
             <nav className="flex flex-col items-center gap-6">
               {navLinks.map((link) => (
